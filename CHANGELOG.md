@@ -5,7 +5,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 ## [Unreleased]
 ### Changed
 - allow `voku/html-min` 5.x (PHP >= 7.1) next to 4.4.x; note that 5.x also omits the optional `<html>` start tag
-- allow `voku/simple-cache` 5.x and 6.x (PHP >= 8.0) next to 4.x
+- allow `voku/simple-cache` 6.x (PHP >= 8.0) next to 4.x (5.0.0 is skipped: it declares PHP >= 7.0 but needs PHP >= 7.1)
+- include the installed `voku/html-min` version in the render cache key, so output cached by another html-min version is not reused
 
 ## [4.0.2] - 2021-01-05
 ### Added
