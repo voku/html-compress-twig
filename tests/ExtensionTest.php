@@ -18,9 +18,7 @@ final class ExtensionTest extends TestCase
     {
         $original = '<html> <p> x  x </p> </html>';
         // html-min 5 also omits the optional "<html>" start tag (WHATWG optional-tag rules).
-        $compressed = \method_exists(HtmlMin::class, 'doRemoveCommentsOnly')
-            ? '<p> x x'
-            : '<html><p> x x';
+        $compressed = '<p> x x';
 
         $testData = [];
         $testMethods = [
