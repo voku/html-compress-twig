@@ -62,7 +62,7 @@ class MinifyHtmlExtension extends AbstractExtension
             if ($cache === null) {
                 $cache = new Cache(null, null, false);
             }
-            $cacheKey = 'HtmlMin::hash' . \md5($html);
+            $cacheKey = 'HtmlMin::hash' . self::getHtmlMinVersion() . \md5($html);
 
             if (
                 $cache->getCacheIsReady() === true
@@ -122,5 +122,31 @@ class MinifyHtmlExtension extends AbstractExtension
         return $this->forceCompression
                ||
                !$twig->isDebug();
+    }
+
+    /**
+     * The installed html-min version is part of the cache key, so cached output
+     * from another html-min version (e.g. 4.x vs. 5.x) is never reused.
+     *
+     * @return string
+     */
+    private static function getHtmlMinVersion(): string
+    {
+        static $version = null;
+
+        if ($version === null) {
+            $version = '';
+
+            if (
+                \class_exists(\Composer\InstalledVersions::class)
+                &&
+                \Composer\InstalledVersions::isInstalled('voku/html-min')
+            ) {
+                $version = (string) \Composer\InstalledVersions::getPrettyVersion('voku/html-min')
+                           . '@' . (string) \Composer\InstalledVersions::getReference('voku/html-min');
+            }
+        }
+
+        return $version;
     }
 }

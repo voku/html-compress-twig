@@ -17,7 +17,8 @@ final class ExtensionTest extends TestCase
     public static function htmlProvider()
     {
         $original = '<html> <p> x  x </p> </html>';
-        $compressed = '<html><p> x x';
+        // html-min 5 also omits the optional "<html>" start tag (WHATWG optional-tag rules).
+        $compressed = '<p> x x';
 
         $testData = [];
         $testMethods = [
